@@ -47,11 +47,11 @@ Workbench renders of real exports from the neutral release model (generic head, 
 | `assets/renders/final-hands-front-v0.7.0.png` | Both exported hands with side strap slots, from the front | Final print guide |
 | `assets/renders/final-hands-back-v0.7.0.png` | The same from the wearer's side, showing the recess | Final print guide |
 
-## Concept
+## Measuring guide sheet
 
 | Asset path | Type | Origin | Notes |
 | --- | --- | --- | --- |
-| `assets/diagrams/face-measurement-guide-concept.png` | CONCEPT | AI-generated illustration from an earlier session, 14 Nov 2026 | Not a capture. Shows five of the ten measurements; its measurement 3 is out of date. Used only in the measuring guide, with that caveat |
+| `assets/diagrams/face-measurement-guide.png` | RENDER | Made 1 Dec 2026 with v0.8.0 by `tools/measuring_guide/` | Cycles renders of the generic head (front, side, close side) with all ten measurements drawn between the model's guide points. Plain sculpted eyeballs are added for the render only. Used in the measuring guide |
 
 ## Diagrams
 

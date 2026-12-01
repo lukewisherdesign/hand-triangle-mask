@@ -9,7 +9,7 @@
 | Sample blank | `samples/sample_mask_blank.stl` | An ellipsoid generated from nothing by `tools/make_sample_model.py` | [MIT](../LICENSE) |
 | Viewer sidebar, build scripts, tests, tools | `viewer/`, `build_scripts/`, `tests/`, `tools/` | Written with AI coding assistants (OpenAI Codex for the early stages, Anthropic Claude from scene 06 onward) under Luke Wisher's direction | [MIT](../LICENSE) |
 | Screenshots and renders | `assets/screenshots/`, `assets/renders/` | Captured from the viewer running on the neutral release model (generic head) | [CC BY-NC 4.0](../LICENSE-MODEL.md) |
-| Measurement illustration | `assets/diagrams/face-measurement-guide-concept.png` | AI-generated illustration. The face shown is not a real person as far as is known | [CC BY-NC 4.0](../LICENSE-MODEL.md). Labelled CONCEPT wherever it is used |
+| Measuring guide sheet | `assets/diagrams/face-measurement-guide.png` | Rendered in Blender from the generic head, with dimension lines placed from the model's guide points, by `tools/measuring_guide/`. No real person is shown | [CC BY-NC 4.0](../LICENSE-MODEL.md) |
 | Documents | `README.md`, `docs/`, `viewer/START_HERE.md` | Written with AI assistance under Luke Wisher's direction | [CC BY-NC 4.0](../LICENSE-MODEL.md) |
 | Models loaded with **Replace with new model** | Only in your own .blend | Whatever file you chose | Yours. They are never committed, and `tools/make_release_copy.py` removes a loaded model from a release copy |
 

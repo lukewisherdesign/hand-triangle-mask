@@ -2,6 +2,10 @@
 
 The viewer needs ten measurements of the wearer, in millimetres. Allow about 15 minutes.
 
+![Measuring guide sheet: front, side and close side views of the generic head with ten numbered, colour-coded dimension lines, and a card for each measurement giving its name, anatomical term, how to take it and the generic head's value](../assets/diagrams/face-measurement-guide.png)
+
+*Renders of the model's generic head; every line runs between the model's own guide points. Made with `tools/measuring_guide/`.*
+
 ## What you need
 
 - Calipers that open to at least 160 mm, with a depth rod. Large outside calipers or a sliding head caliper also work for the widths.
@@ -69,9 +73,3 @@ The viewer refuses numbers outside these limits, and also numbers that are too f
 | 8 Bridge depth | 8 to 50 | 18.3 |
 | 9 Socket setback | 5 to 50 | 22.3 |
 | 10 Brow to tip | 35 to 95 | 55.0 |
-
-## The older five-measurement diagram
-
-![Illustrated guide showing a face from the front and side with five coloured measurement arrows](../assets/diagrams/face-measurement-guide-concept.png)
-
-*CONCEPT: an illustration made early in the project, not a capture of the software. It shows measurements 1, 2, 4 and 5 correctly. Its measurement 3 is drawn between the corners of the eyes; the viewer now uses the bony edges of the eye sockets instead. It does not show measurements 6 to 10.*
