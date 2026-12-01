@@ -1,0 +1,22 @@
+# The 3D model (about 65 MB) ships in the release zip, never in Git
+*.blend
+*.blend1
+*.blend@
+
+# Generated
+tests/last_run.log
+tests/shots/
+dist/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Print exports made by the viewer
+print_export/
+
+# Private words the release check looks for (names, tools); kept out of Git
+tools/private_terms.txt
