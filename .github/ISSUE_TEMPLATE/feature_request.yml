@@ -3,6 +3,10 @@ description: Suggest a feature with acceptance criteria
 title: "feature: "
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Do not post face measurements, face scans, photos of a person, your name, address or e-mail, or files exported from your own .blend. Describe the problem with the generic head where you can.
   - type: textarea
     id: problem
     attributes:

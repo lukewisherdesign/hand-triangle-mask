@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1 - privacy and safety audit
+
+- **Model:** the release model no longer carries Blender's unused workspaces. One of them held a file browser that still remembered the folder the file was first saved from on the build machine (`/home/...`), plus stale bytes of an older path. Only the Layout workspace is kept, and the release tool now refuses to save if any folder path, e-mail address or private word is left anywhere in the file's bytes.
+- **Privacy check:** `tools/privacy_check.py` now also scans the whole Git history, commit e-mails and time zones, release zips and the .blend inside them (auto-run scripts, linked files, drivers that run Python), secrets in common token formats, hidden characters (Trojan Source), unsafe code in the files users run, and the repository's GitHub settings. It runs on every push (`.githooks/pre-push`) and in GitHub Actions.
+- **Issue and pull request templates** warn that they are public and must not contain face measurements, scans or photos.
+- **SECURITY.md** explains how to check a download against its SHA-256 checksum.
+- **README** has a Safety section: not protective equipment, sight, breathing, eyes, skin and edges, children.
+
 ## 0.8.0 - first public release
 
 First public release, and side strap choices.

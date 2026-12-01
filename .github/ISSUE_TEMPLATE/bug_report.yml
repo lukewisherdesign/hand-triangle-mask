@@ -3,6 +3,10 @@ description: Report an observed issue
 title: "bug: "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Do not post face measurements, face scans, photos of a person, your name, address or e-mail, or files exported from your own .blend. Describe the problem with the generic head where you can.
   - type: textarea
     id: observed
     attributes:

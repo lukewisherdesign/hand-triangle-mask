@@ -120,6 +120,17 @@ Everything lives in one Blender file plus one Python sidebar script. More detail
 - The exported STL files are confirmed sound in PrusaSlicer. A mask has been printed as two separate hands on an Original Prusa i3 MK2S; the printed result is not yet written into the [validation record](docs/validation.md). The joined mask is about 264 mm wide and did not fit PrusaSlicer's default 200 mm bed. The recess tapers to a thin edge where it meets the outside of each hand, so that edge may print slightly short.
 - The hand model is for personal and other non-commercial use only. See [Licence](#licence).
 
+## Safety
+
+This is a costume mask, made at your own risk. The software and model come with no warranty (see the licences).
+
+- **It is not protective equipment** and gives no protection to the face or eyes.
+- **Sight:** the hands block part of your view. Run **Sight check** and try the mask on before wearing it anywhere you need to see well. Never wear it while driving, cycling, on stairs or around machinery.
+- **Breathing:** keep the nostril gap open and take the mask off if breathing feels restricted or you get hot.
+- **Eyes:** use a fit-test shell exported by version 0.6.1 or later; earlier versions could bulge toward the eyes.
+- **Skin and edges:** sand or file sharp print edges and support marks. Pad the contact areas. Stop wearing it if your skin becomes irritated.
+- **Children:** an adult should check the fit, sight and breathing before a child wears it.
+
 ## For developers
 
 ```

@@ -125,9 +125,25 @@ for s in list(bpy.data.scenes):
         bpy.data.scenes.remove(s)
 bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
 
+# window layout: Blender saves every workspace with the file, including file browsers that remember the
+# folder they were last opened in (and stale bytes of older paths). Keep only the workspace the viewer uses.
+keep_ws = {w.workspace for wm in bpy.data.window_managers for w in wm.windows if w.workspace}
+try:
+    bpy.data.batch_remove([ws for ws in bpy.data.workspaces if ws not in keep_ws])
+except Exception as exc:     # some Blender versions refuse; the file browsers are then wiped below instead
+    print('workspaces not removed:', exc)
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        for space in area.spaces:
+            if space.type == 'FILE_BROWSER' and space.params:
+                space.params.directory = b'/' * 1000      # overwrite the whole buffer, then empty it
+                space.params.directory = b''
+bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+print('workspaces kept', [w.name for w in bpy.data.workspaces])
+
 # provenance and local notes: where a mesh came from, file paths of past exports, working remarks
 PROVENANCE_KEYS = {'source', 'source_file', 'source_dimensions_mm', 'status', 'change', 'seam', 'review_note', 'afit_head', 'last_export', 'last_fit_test', 'custom_touching'}
-BANNED = ['afit', '3mf version', 'sldprt', 'solidworks', ':\\', '\\users', '/users/', 'downloads', '@', 'http',
+BANNED = ['afit', '3mf version', 'sldprt', 'solidworks', ':\\', '\\users', '/users/', '/home/', 'downloads', '@', 'http',
           'copyright', '©', 'author', 'licen', 'artist', 'owner', 'credit']
 # words that must never ship but should not be published either (names, tools, places): one per line in
 # tools/private_terms.txt, which .gitignore keeps out of Git
@@ -173,5 +189,25 @@ for wm in bpy.data.window_managers:
     for w in wm.windows:
         w.scene = sc
 bpy.ops.wm.save_as_mainfile(filepath=OUT, copy=True, compress=True)
+
+# last line of defence: search every byte of an uncompressed copy for folder paths, e-mails and private words.
+# Blender keeps fixed-size text buffers, so old paths can survive in the bytes even when no setting shows them.
+import re
+import tempfile
+raw_path = os.path.join(tempfile.mkdtemp(prefix='release_scan_'), 'raw.blend')
+bpy.ops.wm.save_as_mainfile(filepath=raw_path, copy=True, compress=False)
+raw = open(raw_path, 'rb').read()
+os.remove(raw_path)
+leaks = set()
+for rx in (rb'/home/[A-Za-z0-9._\-]+', rb'/Users/[A-Za-z0-9._\-]+', rb'(?i)[a-z]:\\{1,2}users\\{1,2}[A-Za-z0-9._\-]+',
+           rb'[A-Za-z0-9._%+\-]{2,}@[A-Za-z0-9\-]+\.(?:com|net|org|edu|gov|io|co|uk|us|ca|de|me|dev|app|ai)\b'):
+    leaks.update(m.group(0).decode('latin-1') for m in re.finditer(rx, raw))
+private = [w.strip().lower() for w in open(_terms, encoding='utf-8') if w.strip() and not w.startswith('#')] \
+    if os.path.exists(_terms) else []
+leaks.update('private word ' + w for w in private if len(w) >= 4 and w.encode() in raw.lower())
+if leaks:
+    os.remove(OUT)
+    raise SystemExit('RELEASE COPY REFUSED, the saved bytes still hold: %s' % sorted(leaks))
+print('byte scan clean (%d MB uncompressed)' % (len(raw) // 2**20))
 print('saved copy', OUT)
 print('=== END ===')

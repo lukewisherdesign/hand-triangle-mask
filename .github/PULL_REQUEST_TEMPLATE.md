@@ -1,3 +1,5 @@
+<!-- Pull requests are public. Never include face measurements, scans, photos of a person, .blend files or exports. The privacy check (tools/privacy_check.py) runs on every pull request and must pass. -->
+
 ## Purpose
 
 ## Changes

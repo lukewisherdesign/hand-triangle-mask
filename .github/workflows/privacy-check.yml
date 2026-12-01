@@ -1,0 +1,23 @@
+name: Privacy and safety check
+
+# Runs tools/privacy_check.py on every push and pull request: secrets, personal data, hidden image data,
+# forbidden files, hidden characters, unsafe code in what users run, and the whole Git history.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to a commit
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit files and history
+        run: python3 tools/privacy_check.py . --history

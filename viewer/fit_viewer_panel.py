@@ -345,7 +345,7 @@ def hand_dimensions(context):
 
 
 # ---------------------------------------------------------------- print preparation
-VERSION = '0.8.0'
+VERSION = '0.8.1'
 EXPORT_DIR = 'print_export'            # created next to the .blend
 THIN_LIMITS_MM = (0.8, 1.2, 2.0)       # wall thicknesses reported; the middle one is drawn in red
 SMALL_PIECE_CM3 = 0.5                  # loose pieces smaller than this are left out of an export

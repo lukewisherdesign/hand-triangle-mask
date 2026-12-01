@@ -1,0 +1,11 @@
+#!/bin/sh
+# Refuses a push if the privacy and safety audit finds a problem in the files or anywhere in the history.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel)
+for py in python3 python py; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -c "import sys; sys.exit(sys.version_info < (3, 8))" >/dev/null 2>&1; then
+    exec "$py" "$root/tools/privacy_check.py" "$root" --history
+  fi
+done
+echo "pre-push: Python 3 not found, so the privacy check could not run. Push refused." >&2
+exit 1
